@@ -349,7 +349,7 @@ export default function LandingPage() {
                   className="group inline-flex min-h-11 w-full max-w-[min(320px,82vw)] items-center justify-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/10 px-5 py-2.5 text-sm font-semibold text-amber-200 shadow-[0_0_20px_rgba(245,158,11,0.15)] transition-all hover:-translate-y-0.5 hover:border-amber-300/70 hover:bg-amber-400/20 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 sm:w-auto sm:max-w-none"
                 >
                   <FlowArrow size={18} weight="bold" aria-hidden="true" />
-                  <span>CILA Activity- Build the agentic loop on your own</span>
+                  <span>IFOA India Activity- Build the agentic loop on your own</span>
                   <ArrowRight
                     size={16}
                     weight="bold"

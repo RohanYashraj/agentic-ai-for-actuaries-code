@@ -34,7 +34,7 @@ type NavItem = {
   isStatic?: boolean;
 };
 
-/** Every route the site has, plus the static CILA Activity page, all
+/** Every route the site has, plus the static IFOA India Activity page, all
  * visible from lg up. Nothing hides in a mobile-only list. */
 const NAV: NavItem[] = [
   {
@@ -63,8 +63,8 @@ const NAV: NavItem[] = [
   },
   {
     href: "/simple-activity.html",
-    label: "CILA Activity- Build the agentic loop on your own",
-    shortLabel: "CILA Activity",
+    label: "IFOA India Activity- Build the agentic loop on your own",
+    shortLabel: "IFOA India Activity",
     icon: FlowArrow,
     blurb: "Build the agent loop, card by card",
     isStatic: true,
