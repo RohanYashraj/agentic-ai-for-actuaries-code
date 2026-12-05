@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FDP Activity: Sort the challenges in actuarial education</title>
 <style>
 /* Matches the main site (web/app/globals.css): dark navy with soft gold/orange/cyan glows, gold accent,
@@ -80,8 +80,43 @@ body.checked .card.no .fb{display:block;color:var(--warn)}
 .ph{border:1.5px dashed var(--gold);border-radius:12px;background:rgba(251,191,36,.05)}
 .foot{margin-top:16px;color:var(--mute);font-size:13.5px;font-style:italic}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}#pool .cards{grid-template-columns:minmax(0,1fr)}.btn{flex:1 1 auto}}
+@media(max-width:560px){#pool .cards{grid-template-columns:minmax(0,1fr)}.btn{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){.card,.card.drag,.btn{transition:none;transform:none}.zone{transition:none}}
+/* Phone sort dock: hidden on larger screens */
+#dock{display:none}
+.lead .mob{display:none}
+@media(max-width:640px){
+  .lead .desk,#checkBtn{display:none}.lead .mob{display:inline}
+  h1{font-size:28px}
+  #pool{display:none}
+  .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
+  .zone{padding:8px}
+  .bucket .hd{margin:0 -8px 8px;width:calc(100% + 16px);padding:10px 10px 8px;font-size:16px;min-height:62px;align-items:flex-start;align-content:flex-start}
+  body.picking .bucket .hd{background:none;cursor:default}
+  body.picking .bucket .hd::after{display:none}
+  .bucket .cards{gap:6px;min-height:56px}
+  .bucket .cards:empty::before{content:"Empty";padding:14px 0;font-size:13px}
+  .card{padding:8px 10px;border-radius:10px;cursor:pointer;touch-action:manipulation}
+  .card:hover{transform:none}
+  .card b{font-size:14px;line-height:1.25}
+  .card small{display:none}
+  .card .fb{margin-top:3px;font-size:12px}
+  #dock{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+    background:rgba(6,9,19,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(251,191,36,.35);box-shadow:0 -14px 30px rgba(0,0,0,.55)}
+  .dk-card{padding:12px 14px;border-radius:14px;border:1px solid var(--gold);background:var(--card);margin-bottom:10px}
+  .dk-meta{display:block;font:600 11.5px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-300)}
+  .dk-card b{display:block;margin-top:2px;font:600 19px/1.25 var(--serif);color:#fff}
+  .dk-card small{display:block;margin-top:3px;color:var(--mute);font-size:14px;line-height:1.4}
+  .dk-groups{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .dk-groups button{min-height:52px;padding:6px 10px;border-radius:12px;border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.1);color:#fff;font:600 15px/1.2 var(--sans);cursor:pointer;touch-action:manipulation}
+  .dk-groups button:active{background:rgba(251,191,36,.25)}
+  .dk-groups button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--navy-950)}
+  .dk-row{display:flex;gap:8px;margin-top:8px}
+  .dk-row .btn{flex:1;min-height:40px;font-size:14px}
+  .dk-done p{margin:0 0 10px;color:var(--fg);font-size:15px}.dk-done p b{font:600 24px/1 var(--serif);color:var(--gold);margin-right:4px}
+  .dk-done .btn{width:100%}
+  .foot{margin-bottom:8px}
+}
 </style>
 </head>
 <body>
@@ -94,7 +129,7 @@ body.checked .card.no .fb{display:block;color:var(--warn)}
   <div class="wrap">
     <span class="eyebrow">Faculty Development Programme</span>
     <h1>Sixteen challenges in actuarial education today</h1>
-    <p class="lead"><b>Sort each challenge into one of the four groups:</b> Learners, Teachers, Exams, or Cost and access. Drag a card onto a group, or tap a card and then tap the group's heading. When all 16 are placed, check your sort.</p>
+    <p class="lead"><b>Sort each challenge into one of the four groups:</b> Learners, Teachers, Exams, or Cost and access. <span class="desk">Drag a card onto a group, or tap a card and then tap the group's heading. When all 16 are placed, check your sort.</span><span class="mob">Tap a group for each card at the bottom of the screen. Tap a placed card to move it.</span></p>
     <div class="bar">
       <button class="btn go" id="checkBtn" disabled>Check our sort</button>
       <button class="btn" id="resetBtn">Shuffle and start over</button>
@@ -114,6 +149,15 @@ body.checked .card.no .fb{display:block;color:var(--warn)}
     <p class="foot">Drawn from our own teaching experience. There are no statistics here; if you have local pass-rate or cost figures, bring them to the discussion.</p>
   </div>
 </main>
+
+<div id="dock" aria-label="Sort a card">
+  <div class="dk-sort">
+    <div class="dk-card"><span class="dk-meta" id="dkMeta"></span><b id="dkTitle"></b><small id="dkDesc"></small></div>
+    <div class="dk-groups" id="dkGroups"></div>
+    <div class="dk-row"><button class="btn" id="dkSkip" type="button">Next card</button><button class="btn" id="dkPool" type="button">Back to pile</button></div>
+  </div>
+  <div class="dk-done"><p id="dkMsg"></p><button class="btn go" id="dkCheck" type="button">Check our sort</button></div>
+</div>
 
 <script>
 {
@@ -146,6 +190,7 @@ const byId=Object.fromEntries(ITEMS.map(x=>[x.id,x]));
 const KEY='fdp-challenges-sort-v1';
 const $=s=>document.querySelector(s);
 const say=t=>$('#status').textContent=t;
+const mobile=matchMedia('(max-width:640px)');
 const zoneCards=k=>document.querySelector(`.zone[data-k="${k}"] .cards`);
 
 for(const col of COLS){
@@ -181,13 +226,15 @@ function render(){
   for(const col of COLS)document.querySelector(`.bucket[data-k="${col.k}"] .cnt`).textContent=order.filter(id=>where[id]===col.k).length||'';
   $('#checkBtn').disabled=left>0;
   if(document.body.classList.contains('checked'))check(true);
+  dockRender();
 }
 
 let sel=null;
 function select(b){
   if(sel===b){unselect();say('');return}
   unselect();sel=b;b.classList.add('sel');document.body.classList.add('picking');
-  say(`“${byId[b.dataset.id].t}” picked. Tap a group heading to place it.`);
+  say(`“${byId[b.dataset.id].t}” picked. ${mobile.matches?'Choose its group below.':'Tap a group heading to place it.'}`);
+  dockRender();
 }
 function unselect(){sel?.classList.remove('sel');sel=null;document.body.classList.remove('picking')}
 
@@ -202,7 +249,7 @@ function place(b,k){
 // Pointer drag (mouse and touch). A move under 6px is a tap, handled by the click listener.
 let dragged=false;
 function startDrag(e,b){
-  if(e.button!==0)return;
+  if(e.button!==0||mobile.matches)return; // phones sort with the dock; dragging there would fight page scrolling
   const x0=e.clientX,y0=e.clientY,r=b.getBoundingClientRect();
   let on=false,ph=null,over=null;
   const zoneAt=(x,y)=>document.elementFromPoint(x,y)?.closest('.zone');
@@ -252,7 +299,48 @@ function check(quiet){
 function clearCheck(){document.body.classList.remove('checked');$('#result').classList.remove('on');for(const b of Object.values(cards))b.classList.remove('ok','no')}
 
 $('#checkBtn').onclick=()=>check();
-$('#resetBtn').onclick=()=>{shuffle();unselect();clearCheck();say('Shuffled. Start sorting.');render()};
+
+// Phone dock: shows the picked card, or the next unsorted one, with one button per group.
+let skip=0;
+for(const col of COLS){
+  const b=document.createElement('button');b.type='button';b.dataset.k=col.k;b.textContent=col.t;
+  b.onclick=()=>{const id=dockId();if(id!=null)place(cards[id],col.k)};
+  $('#dkGroups').append(b);
+}
+function dockId(){
+  if(sel)return +sel.dataset.id;
+  const pile=order.filter(i=>!where[i]);
+  return pile.length?pile[skip%pile.length]:null;
+}
+function dockRender(){
+  const dock=$('#dock');
+  if(!mobile.matches){document.body.style.paddingBottom='';return}
+  const id=dockId(),pile=order.filter(i=>!where[i]);
+  dock.querySelector('.dk-sort').hidden=id==null;
+  dock.querySelector('.dk-done').hidden=id!=null;
+  if(id!=null){
+    const it=byId[id],k=where[id];
+    $('#dkMeta').textContent=k?`Now in ${colName[k]}`:`${pile.length} left to sort`;
+    $('#dkTitle').textContent=it.t;$('#dkDesc').textContent=it.d;
+    for(const b of $('#dkGroups').children)b.setAttribute('aria-pressed',b.dataset.k===k);
+    $('#dkSkip').textContent=sel?'Cancel':'Next card';
+    $('#dkSkip').hidden=!sel&&pile.length<2;
+    $('#dkPool').hidden=!k;
+  }else if(document.body.classList.contains('checked')){
+    const ok=ITEMS.filter(it=>where[it.id]===it.k).length;
+    $('#dkMsg').innerHTML=`<b>${ok}/16</b> correct. ${ok===16?'Every card is in the right group.':'Tap a wrong card to move it.'}`;
+    $('#dkCheck').hidden=true;
+  }else{
+    $('#dkMsg').textContent='All 16 placed.';
+    $('#dkCheck').hidden=false;
+  }
+  document.body.style.paddingBottom=dock.offsetHeight+16+'px';
+}
+$('#dkSkip').onclick=()=>{if(sel){unselect();say('');dockRender()}else{skip++;dockRender()}};
+$('#dkPool').onclick=()=>{const id=dockId();if(id!=null)place(cards[id],'pool')};
+$('#dkCheck').onclick=()=>{check();dockRender();scrollTo({top:0,behavior:'smooth'})};
+mobile.addEventListener('change',()=>{unselect();render()});
+$('#resetBtn').onclick=()=>{shuffle();skip=0;unselect();clearCheck();say('Shuffled. Start sorting.');render()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')unselect()});
 render();
 }
