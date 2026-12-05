@@ -10,6 +10,7 @@ import {
   GithubLogo,
   List,
   Sparkle,
+  SquaresFour,
   Table,
   Terminal,
   Wrench,
@@ -67,6 +68,14 @@ const NAV: NavItem[] = [
     shortLabel: "IFOA India Activity",
     icon: FlowArrow,
     blurb: "Build the agent loop, card by card",
+    isStatic: true,
+  },
+  {
+    href: "/fdp-challenges.html",
+    label: "FDP Activity- Sort the challenges in actuarial education",
+    shortLabel: "FDP Activity",
+    icon: SquaresFour,
+    blurb: "Sort the 16 challenges into four groups",
     isStatic: true,
   },
 ];
