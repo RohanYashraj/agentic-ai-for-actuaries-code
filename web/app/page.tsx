@@ -17,6 +17,7 @@ import {
   Heartbeat,
   ShieldCheck,
   Sparkle,
+  SquaresFour,
   Terminal,
   TreeStructure,
   UsersThree,
@@ -342,21 +343,40 @@ export default function LandingPage() {
               {/* Button sits flush with the cover's left edge on desktop,
                * clear of the launch seal that overhangs the top-right. */}
               <div className="flex flex-col items-center gap-6 lg:items-start">
-                {/* The hands-on activity, a static page in public/, so a plain
-                 * <a> loads it directly rather than a client-side route. */}
-                <a
-                  href="/simple-activity.html"
-                  className="group inline-flex min-h-11 w-full max-w-[min(320px,82vw)] items-center justify-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/10 px-5 py-2.5 text-sm font-semibold text-amber-200 shadow-[0_0_20px_rgba(245,158,11,0.15)] transition-all hover:-translate-y-0.5 hover:border-amber-300/70 hover:bg-amber-400/20 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 sm:w-auto sm:max-w-none"
-                >
-                  <FlowArrow size={18} weight="bold" aria-hidden="true" />
-                  <span>IFOA India Activity- Build the agentic loop on your own</span>
-                  <ArrowRight
-                    size={16}
-                    weight="bold"
-                    aria-hidden="true"
-                    className="transition-transform group-hover:translate-x-0.5"
-                  />
-                </a>
+                {/* The hands-on activities, static pages in public/, so a plain
+                 * <a> loads each directly rather than a client-side route. */}
+                <div className="flex w-full max-w-[min(320px,82vw)] flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row">
+                  {[
+                    {
+                      href: "/simple-activity.html",
+                      label: "IFOA India Activity",
+                      title: "Build the agentic loop on your own",
+                      icon: FlowArrow,
+                    },
+                    {
+                      href: "/fdp-challenges.html",
+                      label: "FDP Activity",
+                      title: "Sort the challenges in actuarial education",
+                      icon: SquaresFour,
+                    },
+                  ].map(({ href, label, title, icon: ActivityIcon }) => (
+                    <a
+                      key={href}
+                      href={href}
+                      title={title}
+                      className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/10 px-5 py-2.5 text-sm font-semibold text-amber-200 shadow-[0_0_20px_rgba(245,158,11,0.15)] transition-all hover:-translate-y-0.5 hover:border-amber-300/70 hover:bg-amber-400/20 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+                    >
+                      <ActivityIcon size={18} weight="bold" aria-hidden="true" />
+                      <span>{label}</span>
+                      <ArrowRight
+                        size={16}
+                        weight="bold"
+                        aria-hidden="true"
+                        className="transition-transform group-hover:translate-x-0.5"
+                      />
+                    </a>
+                  ))}
+                </div>
                 <div className="relative">
                   <div className="book-cover">
                     <Image

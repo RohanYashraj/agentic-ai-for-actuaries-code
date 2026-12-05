@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FDP Activity: Sort the challenges in actuarial education</title>
+<style>
+/* Matches the main site (web/app/globals.css): dark navy with soft gold/orange/cyan glows, gold accent,
+   Plex Sans body and Source Serif headings. Next's self-hosted fonts have hashed names, so these stacks fall back to system faces. */
+:root{color-scheme:dark;
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --serif:"Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
+  --navy-950:#060913;--navy-900:#0b1120;--navy-850:#10192d;--navy-800:#16233d;--navy-700:#233458;
+  --ink:#f1f5f9;--fg:#cbd5e1;--mute:#94a3b8;--gold:#fbbf24;--gold-300:#fde047;
+  --card:rgba(16,25,45,.82);--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
+  --ok:#10b981;--warn:#f43f5e;}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--fg);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;min-height:100vh;
+  background-color:var(--navy-900);
+  background-image:radial-gradient(at 15% 10%,rgba(251,191,36,.07) 0,transparent 45%),radial-gradient(at 85% 15%,rgba(255,87,34,.08) 0,transparent 50%),radial-gradient(at 50% 85%,rgba(6,182,212,.05) 0,transparent 60%);background-attachment:fixed}
+::selection{background:rgba(251,191,36,.3);color:#fff}
+.site{background:rgba(6,9,19,.7);border-bottom:1px solid var(--line);padding:14px max(4vw,16px);backdrop-filter:blur(8px)}
+.site .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between}
+.site .brand{font:600 18px/1.3 var(--serif);color:#fff}
+.site .brand em{font-style:normal;color:var(--gold)}
+.site .brand span{font:500 14px var(--sans);color:var(--mute)}
+.site a{color:var(--fg);font-size:15px;text-decoration:none;border-bottom:1px solid var(--navy-700)}
+.site a:hover{color:#fff;border-color:var(--gold)}
+.site a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.band{padding:clamp(18px,3vw,32px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.eyebrow{display:inline-block;margin-bottom:12px;padding:4px 12px;border-radius:999px;border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.1);color:var(--gold-300);font:600 12px/1.6 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.1;margin:0;color:#fff;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.01em}h2{font-size:20px}
+.lead{margin:12px 0 0;color:var(--fg);max-width:80ch}.lead b{color:#fff;font-weight:600}
+button{font:inherit;font-size:15px}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--ink);font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,transform .15s}
+.btn:hover:not(:disabled){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25)}
+.btn.go{background:var(--gold);border-color:var(--gold);color:var(--navy-950);box-shadow:0 0 20px rgba(245,158,11,.25)}
+.btn.go:hover:not(:disabled){background:var(--gold-300);border-color:var(--gold-300);transform:translateY(-1px)}
+.btn:disabled{opacity:.4;cursor:default;box-shadow:none}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+#result{display:none;margin-top:16px;padding:14px 18px;border-radius:14px;border:1px solid rgba(251,191,36,.35);background:var(--card);color:var(--fg)}
+#result.on{display:block}#result b{font:600 28px/1 var(--serif);color:var(--gold);margin-right:6px}
+#status{min-height:1.6em;margin:10px 0 0;color:var(--mute);font-size:14px}
+
+/* Zones */
+.zone{border-radius:16px;border:1px dashed var(--line2);background:rgba(16,25,45,.5);padding:12px;transition:border-color .15s,background .15s}
+.zone.over{border-color:var(--gold);border-style:solid;background:rgba(251,191,36,.08)}
+#pool{margin-top:18px}
+#pool .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.zh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 12px}
+.zh .cnt{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.bucket{--c:var(--gold);border-style:solid;border-color:var(--line);border-top:3px solid var(--c);padding-top:0;background:linear-gradient(color-mix(in srgb,var(--c) 9%,transparent),rgba(16,25,45,.5) 120px)}
+.bucket.over{border-color:var(--gold);border-top-color:var(--c)}
+.bucket .hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 -12px 10px;padding:12px 14px 10px;border:0;background:none;color:#fff;font:600 19px/1.2 var(--serif);width:calc(100% + 24px);text-align:left;cursor:default;border-radius:12px 12px 0 0}
+.bucket .hd>span:first-child{margin-right:auto}
+.bucket .hd .cnt{font:600 12px var(--sans);min-width:24px;height:24px;line-height:24px;padding:0 7px;border-radius:999px;text-align:center;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+.bucket .hd .cnt:empty{display:none}
+body.picking .bucket .hd{cursor:pointer;background:color-mix(in srgb,var(--c) 12%,transparent)}
+body.picking .bucket .hd:hover{background:color-mix(in srgb,var(--c) 22%,transparent)}
+body.picking .bucket .hd::after{content:"Place here";font:600 11px var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--gold);color:var(--navy-950);white-space:nowrap}
+.bucket .cards{display:grid;gap:8px;min-height:120px;align-content:start}
+.bucket .cards:empty::before{content:"Drop cards here";color:var(--mute);font-size:14px;text-align:center;padding:34px 0;border:1px dashed var(--line);border-radius:10px}
+
+/* Cards */
+.card{display:block;width:100%;text-align:left;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;position:relative;transition:border-color .15s,transform .15s,box-shadow .15s}
+.card:hover{border-color:rgba(251,191,36,.45);transform:translateY(-1px)}
+.card b{display:block;font:600 15.5px/1.3 var(--sans);color:#fff}
+.card small{display:block;margin-top:3px;color:var(--mute);font-size:13.5px;line-height:1.4}
+.card.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 22px rgba(251,191,36,.25)}
+.card.drag{position:fixed;z-index:10;pointer-events:none;cursor:grabbing;background:var(--navy-800);border-color:var(--gold);box-shadow:0 20px 34px -12px rgba(0,0,0,.7),0 0 24px rgba(251,191,36,.2);transform:rotate(-1.5deg)}
+.card .fb{display:none;margin-top:6px;font:600 12.5px/1.3 var(--sans)}
+body.checked .card.ok{border-color:rgba(16,185,129,.5);border-left:4px solid var(--ok)}
+body.checked .card.ok .fb{display:block;color:var(--ok)}
+body.checked .card.no{border-color:rgba(244,63,94,.55);border-left:4px solid var(--warn)}
+body.checked .card.no .fb{display:block;color:var(--warn)}
+.ph{border:1.5px dashed var(--gold);border-radius:12px;background:rgba(251,191,36,.05)}
+.foot{margin-top:16px;color:var(--mute);font-size:13.5px;font-style:italic}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}#pool .cards{grid-template-columns:minmax(0,1fr)}.btn{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){.card,.card.drag,.btn{transition:none;transform:none}.zone{transition:none}}
+</style>
+</head>
+<body>
+<div class="site"><div class="in">
+  <div class="brand">Agentic AI <em>for Actuaries</em> <span>— FDP activity</span></div>
+  <a href="/">← Back to the site</a>
+</div></div>
+
+<header class="band" style="padding-bottom:0">
+  <div class="wrap">
+    <span class="eyebrow">Faculty Development Programme</span>
+    <h1>Sixteen challenges in actuarial education today</h1>
+    <p class="lead"><b>Sort each challenge into one of the four groups:</b> Learners, Teachers, Exams, or Cost and access. Drag a card onto a group, or tap a card and then tap the group's heading. When all 16 are placed, check your sort.</p>
+    <div class="bar">
+      <button class="btn go" id="checkBtn" disabled>Check our sort</button>
+      <button class="btn" id="resetBtn">Shuffle and start over</button>
+    </div>
+    <div id="result" role="status"></div>
+    <p id="status" aria-live="polite"></p>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+    <section class="zone" id="pool" data-k="pool" aria-labelledby="poolH">
+      <div class="zh"><h2 id="poolH">Still to sort</h2><span class="cnt" id="poolCnt"></span></div>
+      <div class="cards"></div>
+    </section>
+    <p class="foot">Drawn from our own teaching experience. There are no statistics here; if you have local pass-rate or cost figures, bring them to the discussion.</p>
+  </div>
+</main>
+
+<script>
+{
+const COLS=[
+ {k:'learn',t:'Learners'},
+ {k:'teach',t:'Teachers'},
+ {k:'exam',t:'Exams'},
+ {k:'cost',t:'₹ Cost and access'}
+];
+const colName=Object.fromEntries(COLS.map(c=>[c.k,c.t]));
+const ITEMS=[
+ ['learn','Long road to qualify','Many papers over many years, alongside a job'],
+ ['learn','Repeat attempts','Resitting a paper without knowing why it was failed'],
+ ['learn','Weak maths basics','Mixed calculus and statistics backgrounds in one class'],
+ ['learn','Doubts at 11 pm','Nobody to ask once the lecture ends'],
+ ['teach','Too few teachers','Few practising actuaries have time to teach'],
+ ['teach','Slow marking','Long scripts, slow and uneven feedback'],
+ ['teach','Need fresh questions','Past papers get memorised; new ones need checked solutions'],
+ ['teach','Mixed-pace classes','The quick are bored while the rest are lost'],
+ ['exam','Unpredictable papers','Application questions students can’t anticipate'],
+ ['exam','Rote learning','Learning answers instead of methods'],
+ ['exam','Late feedback','Results come weeks after the mistake'],
+ ['exam','Homework integrity','Every student now has AI on their phone'],
+ ['cost','Rising costs','Exam fees, tuition, material and resits add up'],
+ ['cost','Metro-only coaching','Good tuition is scarce outside the metros'],
+ ['cost','Missing talent','Too few capable students hear of the profession'],
+ ['cost','Outdated notes','New standards and topics arrive faster than material']
+].map(([k,t,d],i)=>({id:i+1,k,t,d}));
+const byId=Object.fromEntries(ITEMS.map(x=>[x.id,x]));
+const KEY='fdp-challenges-sort-v1';
+const $=s=>document.querySelector(s);
+const say=t=>$('#status').textContent=t;
+const zoneCards=k=>document.querySelector(`.zone[data-k="${k}"] .cards`);
+
+for(const col of COLS){
+  const sec=document.createElement('section');
+  sec.className='zone bucket';sec.dataset.k=col.k;
+  sec.innerHTML=`<button class="hd" type="button"><span>${col.t}</span><span class="cnt"></span></button><div class="cards"></div>`;
+  sec.querySelector('.hd').onclick=()=>{if(sel)place(sel,col.k)};
+  $('#grid').append(sec);
+}
+
+const cards={};
+for(const it of ITEMS){
+  const b=document.createElement('button');
+  b.type='button';b.className='card';b.dataset.id=it.id;
+  b.innerHTML=`<b>${it.t}</b><small>${it.d}</small><span class="fb"></span>`;
+  b.addEventListener('pointerdown',e=>startDrag(e,b));
+  b.addEventListener('click',()=>{if(dragged){dragged=false;return}select(b)});
+  cards[it.id]=b;
+}
+
+// State: where each card sits ('pool' or a category key), plus the pool's shuffled order.
+let where={},order=[];
+function shuffle(){order=ITEMS.map(x=>x.id);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}where={}}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.order)&&s.order.length===16){order=s.order;where=s.where||{}}else shuffle()}catch{shuffle()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({order,where}))}catch{}};
+
+function render(){
+  save();
+  for(const id of order){const k=where[id]||'pool';zoneCards(k).append(cards[id])}
+  const left=order.filter(id=>!where[id]).length;
+  $('#poolCnt').textContent=left?`${left} left`:'';
+  $('#pool').hidden=left===0;
+  for(const col of COLS)document.querySelector(`.bucket[data-k="${col.k}"] .cnt`).textContent=order.filter(id=>where[id]===col.k).length||'';
+  $('#checkBtn').disabled=left>0;
+  if(document.body.classList.contains('checked'))check(true);
+}
+
+let sel=null;
+function select(b){
+  if(sel===b){unselect();say('');return}
+  unselect();sel=b;b.classList.add('sel');document.body.classList.add('picking');
+  say(`“${byId[b.dataset.id].t}” picked. Tap a group heading to place it.`);
+}
+function unselect(){sel?.classList.remove('sel');sel=null;document.body.classList.remove('picking')}
+
+function place(b,k){
+  const id=+b.dataset.id;
+  if(k==='pool')delete where[id];else where[id]=k;
+  unselect();
+  say(k==='pool'?`“${byId[id].t}” is back in the unsorted pile.`:`“${byId[id].t}” placed in ${colName[k]}.`);
+  render();
+}
+
+// Pointer drag (mouse and touch). A move under 6px is a tap, handled by the click listener.
+let dragged=false;
+function startDrag(e,b){
+  if(e.button!==0)return;
+  const x0=e.clientX,y0=e.clientY,r=b.getBoundingClientRect();
+  let on=false,ph=null,over=null;
+  const zoneAt=(x,y)=>document.elementFromPoint(x,y)?.closest('.zone');
+  const move=ev=>{
+    if(ev.pointerId!==e.pointerId)return;
+    if(!on){
+      if(Math.hypot(ev.clientX-x0,ev.clientY-y0)<6)return;
+      on=true;unselect();
+      ph=document.createElement('div');ph.className='ph';ph.style.height=r.height+'px';b.before(ph);
+      b.style.width=r.width+'px';b.classList.add('drag');
+    }
+    b.style.left=(r.left+ev.clientX-x0)+'px';b.style.top=(r.top+ev.clientY-y0)+'px';
+    // Scroll near the window edge so a group below the fold can still be reached.
+    if(ev.clientY>innerHeight-50)scrollBy(0,20);else if(ev.clientY<50)scrollBy(0,-20);
+    const z=zoneAt(ev.clientX,ev.clientY);
+    if(z!==over){over?.classList.remove('over');over=z;over?.classList.add('over')}
+  };
+  const up=ev=>{
+    if(ev.pointerId!==e.pointerId)return;
+    document.removeEventListener('pointermove',move);
+    document.removeEventListener('pointerup',up);
+    document.removeEventListener('pointercancel',up);
+    if(!on)return;
+    dragged=true;setTimeout(()=>dragged=false,0);
+    over?.classList.remove('over');ph.remove();
+    b.classList.remove('drag');b.style.cssText='';
+    if(ev.type==='pointerup'&&over)place(b,over.dataset.k);else render();
+  };
+  document.addEventListener('pointermove',move);
+  document.addEventListener('pointerup',up);
+  document.addEventListener('pointercancel',up);
+}
+
+function check(quiet){
+  let ok=0;
+  for(const it of ITEMS){
+    const b=cards[it.id],good=where[it.id]===it.k;
+    b.classList.toggle('ok',good);b.classList.toggle('no',!good);
+    b.querySelector('.fb').textContent=good?'✓ Correct':'✗ Wrong';
+    if(good)ok++;
+  }
+  document.body.classList.add('checked');
+  $('#result').classList.add('on');
+  $('#result').innerHTML=`<b>${ok}/16</b> correct. ${ok===16?'Every card is in the right group.':'Move the wrong cards; the marks update as you go.'}`;
+  if(!quiet)say('Checked.');
+}
+function clearCheck(){document.body.classList.remove('checked');$('#result').classList.remove('on');for(const b of Object.values(cards))b.classList.remove('ok','no')}
+
+$('#checkBtn').onclick=()=>check();
+$('#resetBtn').onclick=()=>{shuffle();unselect();clearCheck();say('Shuffled. Start sorting.');render()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')unselect()});
+render();
+}
+</script>
+</body>
+</html>
